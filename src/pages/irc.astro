@@ -1,0 +1,318 @@
+---
+import { Image } from 'astro:assets';
+import roverPhoto from '~/assets/images/rover-sunrise.jpeg';
+import ArrowIcon from '~/components/scrapbook/ArrowIcon.astro';
+import Layout from '~/layouts/PageLayout.astro';
+
+const metadata = {
+  title: 'International Rover Challenge',
+  description:
+    'What university teams do at the International Rover Challenge, how it began, and how the Space Robotics Society supports student space engineering.',
+};
+
+const missions = [
+  {
+    name: 'Astrobiology Expedition',
+    code: 'ABEx',
+    description: 'Collect and analyse samples with an onboard lab to look for signs of life.',
+  },
+  {
+    name: 'Instrument Deployment and Maintenance',
+    code: 'IDMO',
+    description: 'Use the rover\'s arm to flip switches, work latches, and deploy equipment at a mock instrument panel.',
+  },
+  {
+    name: 'Reconnaissance and Autonomous Delivery',
+    code: 'RADO',
+    description:
+      'Find objects on rough terrain, pick them up, and deliver them to marked locations. To score full points for delivery, the rover has to do that part on its own.',
+  },
+  {
+    name: 'Project Implementation and Management Assessment',
+    code: 'PIMA',
+    description:
+      'Walk the judges through the rover\'s design, how it was built and tested, and what the team learned along the way.',
+  },
+];
+
+const history = [
+  { year: '2018', description: 'VIT Vellore hosted the first edition, then called the Indian Rover Challenge.' },
+  {
+    year: '2019-20',
+    description:
+      'The 2019 event in Udupi helped inspire SPROS. By the 2020 edition, an organising team had formed around the competition.',
+  },
+  {
+    year: '2021',
+    description:
+      'The pandemic pushed competitions online, giving rise to the International Rover Design Challenge. The organisers began operating as SPROS in December 2021.',
+  },
+  {
+    year: '2023',
+    description:
+      'Presidency University in Bengaluru hosted the in-person finals under the International Rover Challenge name.',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <div class="page-spread irc-spread">
+    <div class="page-caption"><span>Team Odyssey / IRC</span><span>Competition guide</span></div>
+
+    <header class="irc-intro">
+      <div class="intro-copy">
+        <h1>International<br />Rover Challenge</h1>
+        <p class="intro-lead">
+          Build a rover that could help humanity to launch expeditions on distant celestial bodies.
+          In our case we take the rover out on a patch of simulated Mars and give it a job to do.
+        </p>
+        <p>
+          That&apos;s the International Rover Challenge (IRC), a university competition run by the Space Robotics Society
+          (SPROS). Teams design, build, and operate a rover, compete and learn how to run an engineering project from first
+          sketch to field test.
+        </p>
+        <a class="irc-link" href="https://roverchallenge.org/irc/">Official IRC site and rulebook <ArrowIcon /></a>
+      </div>
+
+      <figure class="note-paper rover-print">
+        <Image
+          src={roverPhoto}
+          alt="Skanda with its arm extended on red dirt at a test site"
+          widths={[480, 720, 960]}
+          sizes="(max-width: 760px) 82vw, 420px"
+          loading="eager"
+        />
+        <figcaption class="pencil-note">Skanda, out for a test.</figcaption>
+      </figure>
+    </header>
+
+    <section class="irc-section" aria-labelledby="missions-title">
+      <h2 id="missions-title">What teams do</h2>
+      <p>
+        In the online qualifiers, teams submit their rover design and show what they&apos;ve built so far in the System
+        Design and Development Review (SDDR). Teams that qualify take their rovers to the on-site finals.
+      </p>
+      <ul class="mission-list">
+        {
+          missions.map(({ name, code, description }) => (
+            <li>
+              <span class="mission-code">{code}</span>
+              <h3>{name}</h3>
+              <p>{description}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mission-footnote">
+        The tasks and scoring can change between editions. Check the rulebook for the one you&apos;re following.
+      </p>
+    </section>
+
+    <div class="irc-section history-spread">
+      <section aria-labelledby="history-title">
+        <h2 id="history-title">How it started</h2>
+        <ol class="irc-history">
+          {
+            history.map(({ year, description }) => (
+              <li>
+                <>
+                  <strong>{year}</strong>
+                  <p>{description}</p>
+                </>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="irc-links">
+          <a class="irc-link" href="https://southasia.marssociety.org/irc-2018/">2018 archive <ArrowIcon /></a>
+          <a class="irc-link" href="https://presidencyuniversity.in/events/international-rover-challenge-irc/"
+            >2023 finals <ArrowIcon /></a
+          >
+        </div>
+      </section>
+
+      <section class="note-paper spros-note" aria-labelledby="spros-title">
+        <h2 id="spros-title">Space Robotics Society</h2>
+        <p>
+          SPROS is an international nonprofit based in India. It brings students, researchers, and space professionals
+          together to advance space technology and make space engineering education more accessible.
+        </p>
+        <p>
+          IRC is one way SPROS does that. Its Research in Space Exploration (RiSE) programme mentors university students
+          who aspire to start doing space research.
+        </p>
+        <a class="irc-link" href="https://www.spaceroboticssociety.org/about/">About SPROS <ArrowIcon /></a>
+      </section>
+    </div>
+
+  </div>
+</Layout>
+
+<style>
+  .irc-intro,
+  .history-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 74px);
+  }
+
+  .intro-copy p,
+  .irc-section p {
+    max-width: 65ch;
+    line-height: 1.65;
+  }
+
+  .intro-copy p + p,
+  .spros-note p + p {
+    margin-top: 12px;
+  }
+
+  .intro-lead {
+    margin-top: 22px;
+    font-size: 19px;
+    color: var(--aw-color-text-heading);
+  }
+
+  .irc-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    width: fit-content;
+    color: var(--blue-light);
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .irc-link:hover {
+    color: var(--aw-color-text-heading);
+  }
+
+  .intro-copy .irc-link,
+  .spros-note .irc-link {
+    margin-top: 20px;
+  }
+
+  .rover-print {
+    width: min(100% - 16px, 400px);
+    margin-inline: auto;
+    padding: 12px 12px 9px;
+    transform: rotate(2deg);
+  }
+
+  .rover-print::before,
+  .spros-note::before {
+    left: calc(50% - 45px);
+    background: var(--blue-tape);
+  }
+
+  .rover-print img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 10;
+    object-fit: cover;
+  }
+
+  .rover-print figcaption {
+    padding: 8px 4px 2px;
+    font-size: 24px;
+  }
+
+  .irc-section {
+    margin-top: clamp(44px, 7vw, 88px);
+    padding-top: clamp(24px, 4vw, 44px);
+    border-top: 1px solid #a49a8840;
+  }
+
+  .irc-section h2 {
+    margin-bottom: 12px;
+    font-size: clamp(38px, 4.4vw, 60px);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .mission-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mission-list li {
+    padding: clamp(18px, 3vw, 28px);
+    background: var(--blue-surface);
+    border: 1px solid #a49a8840;
+  }
+
+  .mission-code,
+  .irc-history strong {
+    color: var(--blue-light);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .mission-list h3 {
+    margin: 6px 0 8px;
+    font: 600 27px/1.05 var(--aw-font-heading);
+  }
+
+  .mission-footnote {
+    margin-top: 14px;
+    color: var(--aw-color-text-muted);
+    font-size: 14px;
+  }
+
+  .history-spread {
+    align-items: start;
+  }
+
+  .irc-history {
+    padding: 0;
+    list-style: none;
+  }
+
+  .irc-history li {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 1px solid #a49a8840;
+  }
+
+  .irc-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin-top: 16px;
+  }
+
+  .spros-note {
+    margin-top: 14px;
+  }
+
+  .odyssey-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 18px 32px;
+  }
+
+  @media (max-width: 760px) {
+    .irc-intro,
+    .history-spread {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .mission-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
