@@ -32,10 +32,7 @@ export interface TeamMember {
 
 const teamData: Record<string, TeamMember[]> = {
   Mechanical: [
-    // {
-    //   name: 'Tejasvi Maligi', role: 'Member', subdivision: 'Mechanical', speciality: null, about: null, photo: 'default.png',
-    //   socials: { github: 'https://github.com', linkedin: 'https://linkedin.com', email: 'tejasvi@rovah.org' }
-    // },
+    
     {
       name: 'Roopavani SD',
       role: 'Member',
@@ -131,19 +128,6 @@ const teamData: Record<string, TeamMember[]> = {
 
   Electrical: [
     {
-      name: 'Deekshita Perala',
-      role: 'Member',
-      subdivision: 'EC & EE',
-      speciality: 'Embedded Systems',
-      about: 'Passionate engineer building electronic systems.',
-      photo: 'Deekshita Perala.png',
-      socials: {
-        github: 'https://github.com/deekshitap',
-        linkedin: 'https://www.linkedin.com/in/deekshita-perala-34aa99270',
-        email: 'deekshita.perala@gmail.com',
-      },
-    },
-    {
       name: 'Maanasha Ravichandran',
       role: 'Member',
       subdivision: 'EC & EE',
@@ -154,19 +138,6 @@ const teamData: Record<string, TeamMember[]> = {
         github: 'https://github.com/MaanashaRavi',
         linkedin: 'https://www.linkedin.com/in/maanasha-ravichandran-92b1a7369',
         email: 'r.maanasha2007@gmail.com',
-      },
-    },
-    {
-      name: 'Reyvanth R V',
-      role: 'Member',
-      subdivision: 'EC & EE',
-      speciality: 'Embedded Systems, RF & Antenna Design',
-      about: 'ECE student passionate about embedded systems, RF engineering, and VLSI.',
-      photo: 'Reyvanth R V.png',
-      socials: {
-        github: 'https://github.com/reyvanth28',
-        linkedin: 'https://www.linkedin.com/in/reyvanth-rv-nov28',
-        email: 'reyvanth2811@gmail.com',
       },
     },
     {
@@ -268,10 +239,6 @@ const teamData: Record<string, TeamMember[]> = {
         email: 'officialvinik@gmail.com',
       },
     },
-    // {
-    //   name: 'Shaurya Pandey', role: 'Member', subdivision: 'CS & AI', speciality: null, about: null, photo: 'default.png',
-    //   socials: { github: 'https://github.com', linkedin: 'https://linkedin.com', email: 'shaurya@rovah.org' }
-    // },
     {
       name: 'K Deepti',
       role: 'Member',
@@ -283,19 +250,6 @@ const teamData: Record<string, TeamMember[]> = {
         github: 'https://github.com/Deepti0611',
         linkedin: 'https://www.linkedin.com/in/deepti-k-64a536318',
         email: 'deepukannan2006@gmail.com',
-      },
-    },
-    {
-      name: 'G Akhileshwar Reddy',
-      role: 'Member',
-      subdivision: 'CS & AI',
-      speciality: null,
-      about: null,
-      photo: 'default.png',
-      socials: {
-        github: 'https://github.com/Akhileshwar23',
-        linkedin: 'https://www.linkedin.com/in/g-akhileshwar-reddy-b595b5368',
-        email: 'gakhileshwarreddy23@gmail.com',
       },
     },
     {
@@ -323,16 +277,6 @@ const teamData: Record<string, TeamMember[]> = {
         linkedin: 'https://www.linkedin.com/in/niyatee-gamre-b83bb438a',
         email: 'niyatee.gamre@gmail.com',
       },
-    },
-    {
-      name: 'Manya Kumar',
-      role: 'Member',
-      subdivision: 'CS & AI',
-      speciality: 'AI & Software Development',
-      about:
-        'Proficient in Java, Python, C, HTML, CSS, and JavaScript, with a strong interest in AI and problem-solving.',
-      photo: 'Manya Kumar.jpeg',
-      socials: { linkedin: 'https://www.linkedin.com/in/manya-kumar-6265643a3', email: 'manya.kumar0911@gmail.com' },
     },
   ],
 
@@ -568,19 +512,6 @@ const teamData: Record<string, TeamMember[]> = {
         github: 'https://github.com/Royalty-Codes',
         linkedin: 'https://www.linkedin.com/in/roydon-rodrigues-4a768b34a',
         email: 'roydonvilber@gmail.com',
-      },
-    },
-    {
-      name: 'Naga Vaishnavi',
-      role: 'Project Manager',
-      subdivision: 'Mechanical',
-      speciality: null,
-      about: 'Balancing books, bots, and big ideas.',
-      photo: 'Naga Vaishnavi.png',
-      socials: {
-        github: 'https://github.com/nagavaishnavi2417-dot',
-        linkedin: 'https://www.linkedin.com/in/naga-vaishnavi-shrinivasan-564b00385',
-        email: 'naga.vaishnavi2417@gmail.com',
       },
     },
 
